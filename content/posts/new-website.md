@@ -1,6 +1,6 @@
 ---
 title: "Brand new website!"
-date: 2026-12-05
+date: 2026-12-24
 description: "Introducing the brand new website for the server"
 summary: "creation of the website!"
 

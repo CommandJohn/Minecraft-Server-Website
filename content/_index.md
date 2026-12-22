@@ -12,6 +12,78 @@ heroButtons:
     style: "outline"
 ---
 
+<div id="minecraft-status" style="max-width: 550px; margin: 2rem auto; padding: 1.5rem; border: 1px solid #64748b55; border-radius: 12px; background: rgba(128,128,128,0.08);">
+
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <strong>Bingus SMP Server Status</strong>
+    <span id="server-status" style="color:#d4a72c; font-weight:600;">Checking...</span>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; margin-top:1rem;">
+    <div>
+      <small>PLAYERS ONLINE</small>
+      <div id="server-players" style="font-size:1.8rem; font-weight:bold;">-- / --</div>
+    </div>
+    <div>
+      <small>VERSION</small>
+      <div style="font-weight:bold;">1.21.1 NeoForge</div>
+    </div>
+  </div>
+
+  <hr style="margin:1rem 0; opacity:0.2;">
+
+  <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+    <span>Server IP</span>
+    <strong>104.194.11.115:2288</strong>
+  </div>
+
+  <div style="font-size:0.75rem; margin-top:0.75rem; opacity:0.65;">
+    Last checked: <span id="server-last-checked">Waiting...</span>
+  </div>
+</div>
+
+<script>
+(async function() {
+  const api = "https://api.mcstatus.io/v2/status/java/104.194.11.115:2288?query=false";
+
+  async function checkServer() {
+    const status = document.getElementById("server-status");
+    const players = document.getElementById("server-players");
+    const checked = document.getElementById("server-last-checked");
+
+    try {
+      const response = await fetch(api);
+      if (!response.ok) throw new Error("API error");
+
+      const data = await response.json();
+
+      if (data.online) {
+        status.textContent = "Online";
+        status.style.color = "#22c55e";
+        players.textContent = `${data.players.online} / ${data.players.max}`;
+      } else {
+        status.textContent = "Offline";
+        status.style.color = "#ef4444";
+        players.textContent = "0 / --";
+      }
+
+      checked.textContent = new Date().toLocaleTimeString();
+
+    } catch (error) {
+      status.textContent = "Status unknown";
+      status.style.color = "#d4a72c";
+      players.textContent = "-- / --";
+      checked.textContent = "Unable to check";
+    }
+  }
+
+  checkServer();
+  setInterval(checkServer, 60000);
+})();
+</script>
+
+
+
 ## Welcome to the Bingus SMP Season 10
 
 Every season brings something new, Season 10 brings it all into one
